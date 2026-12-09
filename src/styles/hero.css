@@ -1,0 +1,240 @@
+/* Hero + A casa: palco único com a foto que viaja */
+.jr {
+  --hero-h: max(100svh, 640px);
+  position: relative;
+  background: var(--ink);
+}
+
+/* ── A foto ── */
+.jr__frame {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 34%;
+  width: 66%;
+  height: var(--hero-h);
+  overflow: hidden;
+  pointer-events: none;
+  background: #000;
+  will-change: top, left, width, height;
+}
+
+.jr__media {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.jr__img {
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+.jr__veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, var(--ink) 0%, rgba(10, 9, 8, 0.75) 12%, rgba(10, 9, 8, 0) 42%),
+    linear-gradient(0deg, var(--ink) 0%, rgba(10, 9, 8, 0) 22%),
+    linear-gradient(180deg, rgba(10, 9, 8, 0.55) 0%, rgba(10, 9, 8, 0) 20%);
+}
+
+/* ── Hero ── */
+.hero {
+  position: relative;
+  height: var(--hero-h);
+}
+
+.hero__slot {
+  position: absolute;
+  top: 0;
+  left: 34%;
+  width: 66%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero__copy {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: var(--header-h);
+  pointer-events: none;
+}
+
+.hero__copy > * {
+  pointer-events: auto;
+}
+
+.hero__title {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(54px, 7vw, 124px);
+  line-height: 0.95;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ivory);
+}
+
+.hero__line {
+  display: block;
+}
+
+.hero__line--gold {
+  color: var(--gold-2);
+  font-style: italic;
+  letter-spacing: 0.01em;
+}
+
+.hero__lead {
+  max-width: 36ch;
+  margin-top: 32px;
+  font-size: clamp(15px, 1.15vw, 18px);
+  font-weight: 300;
+  line-height: 1.7;
+  color: rgba(241, 235, 225, 0.75);
+}
+
+.hero__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 30px;
+  margin-top: 40px;
+}
+
+/* ── A casa ── */
+.house {
+  position: relative;
+  padding: clamp(80px, 14vh, 160px) 0 clamp(90px, 12vw, 170px);
+}
+
+.house__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(40px, 7vw, 120px);
+}
+
+.house__slot {
+  width: 100%;
+  max-width: 600px;
+  aspect-ratio: 1 / 1.08;
+  max-height: calc(100svh - var(--header-h) - 48px);
+  justify-self: start;
+  border-radius: 6px;
+}
+
+.house__body {
+  display: grid;
+  gap: 28px;
+}
+
+.house__title {
+  max-width: 14ch;
+}
+
+.house__facts {
+  margin: 12px 0 0;
+  border-top: 1px solid var(--line-soft);
+}
+
+.fact {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 20px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.fact dt {
+  font-family: var(--serif);
+  font-size: 21px;
+  line-height: 1.2;
+  color: var(--gold-2);
+}
+
+.fact dd {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* ── Mobile ── */
+@media (max-width: 900px) {
+  .jr {
+    --hero-h: max(100svh, 600px);
+    --hero-img: 58svh;
+  }
+
+  .jr__frame,
+  .hero__slot {
+    left: 0;
+    width: 100%;
+    height: var(--hero-img);
+  }
+
+  .jr__img {
+    object-position: 56% 50%;
+  }
+
+  .jr__veil {
+    background:
+      linear-gradient(0deg, var(--ink) 0%, rgba(10, 9, 8, 0.4) 30%, rgba(10, 9, 8, 0) 55%),
+      linear-gradient(180deg, rgba(10, 9, 8, 0.6) 0%, rgba(10, 9, 8, 0) 26%);
+  }
+
+  .hero__copy {
+    justify-content: flex-end;
+    padding-top: 0;
+    padding-bottom: calc(56px + env(safe-area-inset-bottom));
+  }
+
+  .hero__title {
+    font-size: clamp(48px, 14vw, 84px);
+  }
+
+  .hero__lead {
+    margin-top: 20px;
+    font-size: 15px;
+  }
+
+  .hero__ctas {
+    margin-top: 28px;
+    gap: 16px 24px;
+  }
+
+  .house {
+    padding-top: 72px;
+  }
+
+  .house__grid {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+
+  .house__slot {
+    max-width: none;
+    aspect-ratio: 1 / 0.92;
+  }
+
+  .house__body {
+    gap: 22px;
+  }
+
+  .fact {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding: 16px 0;
+  }
+
+  .fact dt {
+    font-size: 20px;
+  }
+}

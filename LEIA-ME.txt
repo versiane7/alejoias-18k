@@ -1,0 +1,35 @@
+ALÊ JOIAS — SITE
+================
+
+Site da Alê Joias (@alejoias18k): ouro 18K, prata 925, correntes,
+pulseiras e relógios. Feito em Next.js + TypeScript, com animações GSAP
+(ScrollTrigger + SplitText) e rolagem suave Lenis.
+
+COMO RODAR
+1. Instale o Node.js (versão LTS) — https://nodejs.org
+2. No terminal, dentro desta pasta:   npm install
+3. Depois:                             npm run dev
+4. Abra http://localhost:3000
+
+ANTES DE PUBLICAR (importante)
+- WhatsApp: abra src/data/site.ts e preencha  whatsapp: "55DDDNUMERO"
+  (só dígitos). Enquanto estiver vazio, os botões levam ao Instagram.
+- Logo: public/brand/logo-ale-joias.svg foi vetorizado da foto de perfil
+  do Instagram (150 px). Se tiver o arquivo original do logo (PDF, AI, SVG
+  ou PNG grande), substitua esse arquivo para ficar ainda mais nítido.
+- Fotos: as imagens em public/images são fotos reais de bancos gratuitos
+  (Unsplash / Pexels, uso comercial liberado). Substitua pelas fotos das
+  peças da loja assim que possível — mesmo nome de arquivo = troca direta.
+- Textos de garantia/envio: confira se batem com a política da loja.
+
+ONDE MEXER
+- Textos e coleções ......... src/data/site.ts
+- Seções .................... src/components/sections/
+- Cores e fontes ............ src/styles/base.css
+
+TELA DE ABERTURA (INTRO)
+- Arquivo: src/components/layout/Intro.tsx (estilo em src/styles/layout.css).
+- Aparece uma vez por visita (aba aberta). Para ver de novo, feche e abra
+  a aba, ou rode no console do navegador: sessionStorage.clear()
+- Tocar em qualquer lugar ou em "Pular" adianta para o final.
+- Quem usa "reduzir movimento" no celular/computador não vê a intro.

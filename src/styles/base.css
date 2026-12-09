@@ -1,0 +1,360 @@
+/* ─────────────────────────────────────────────────────────────
+   Design system Alê Joias
+   ônix #0A0908 · ouro champanhe #C9A36A · ouro claro #E6CC9A
+   prata #C9CDD3 · marfim #F1EBE1
+   ───────────────────────────────────────────────────────────── */
+:root {
+  --ink: #0a0908;
+  --onyx: #100e0c;
+  --onyx-2: #17140f;
+  --onyx-3: #1f1b16;
+  --gold: #c9a36a;
+  --gold-2: #e6cc9a;
+  --gold-deep: #8d6a37;
+  --silver: #c9cdd3;
+  --ivory: #f1ebe1;
+  --text: #ebe4d8;
+  --muted: #a39a8c;
+  --muted-2: #776f63;
+  --line: rgba(201, 163, 106, 0.28);
+  --line-soft: rgba(241, 235, 225, 0.09);
+
+  --glass-bg: linear-gradient(135deg, rgba(36, 31, 25, 0.55), rgba(16, 14, 12, 0.35));
+  --glass-border: rgba(230, 204, 154, 0.16);
+  --glass-blur: blur(18px) saturate(140%);
+
+  --serif: var(--font-cormorant), "Cormorant Garamond", "Times New Roman", serif;
+  --sans: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
+
+  --gutter: clamp(20px, 4.4vw, 64px);
+  --maxw: 1440px;
+  --radius: 28px;
+  --header-h: 84px;
+
+  --ease-apple: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (max-width: 900px) {
+  :root {
+    --header-h: 68px;
+    --radius: 20px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--ink);
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+html.is-locked,
+html.is-locked body {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 1px solid var(--gold-2);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* ── Tipografia ─────────────────────────────────────────────── */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gold-2);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+
+.eyebrow:has(svg)::before {
+  display: none;
+}
+
+.eyebrow svg {
+  color: var(--gold);
+}
+
+.eyebrow--center {
+  justify-content: center;
+}
+
+.eyebrow--center::after {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+.section-title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(38px, 5vw, 78px);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--ivory);
+  text-wrap: balance;
+}
+
+.section-title em {
+  font-style: italic;
+  text-transform: none;
+  font-weight: 300;
+  color: var(--gold-2);
+  letter-spacing: 0;
+}
+
+.lead {
+  font-size: clamp(15px, 1.15vw, 18px);
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--muted);
+  max-width: 52ch;
+}
+
+/* SplitText: linhas mascaradas não cortam acentos e descendentes. */
+.split-line {
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+
+/* ── Botões ─────────────────────────────────────────────────── */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 28px;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    color 0.5s var(--ease-apple),
+    border-color 0.5s var(--ease-apple),
+    transform 0.5s var(--ease-apple);
+  white-space: nowrap;
+}
+
+.btn--sm {
+  min-height: 40px;
+  padding: 0 18px;
+  font-size: 10.5px;
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+  transition: transform 0.6s var(--ease-apple);
+}
+
+.btn--line {
+  border: 1px solid var(--line);
+  color: var(--gold-2);
+}
+.btn--line::before {
+  background: var(--gold);
+}
+
+.btn--ghost {
+  border: 1px solid var(--line);
+  color: var(--ivory);
+}
+.btn--ghost::before {
+  background: var(--ivory);
+}
+
+.btn--gold {
+  color: var(--ink);
+  background: linear-gradient(120deg, #b8925a, #e9d3a3 48%, #c29b60);
+  background-size: 200% 100%;
+  transition:
+    background-position 0.9s var(--ease-apple),
+    transform 0.5s var(--ease-apple);
+}
+.btn--gold::before {
+  display: none;
+}
+
+@media (hover: hover) {
+  .btn--line:hover,
+  .btn--ghost:hover {
+    color: var(--ink);
+    border-color: transparent;
+  }
+  .btn--line:hover::before,
+  .btn--ghost:hover::before {
+    transform: scaleY(1);
+  }
+  .btn--gold:hover {
+    background-position: 100% 0;
+  }
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.link-gold {
+  position: relative;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  padding: 6px 0;
+}
+.link-gold::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--gold);
+  transform-origin: 100% 50%;
+  transition: transform 0.6s var(--ease-apple);
+}
+@media (hover: hover) {
+  .link-gold:hover::after {
+    transform: scaleX(0);
+  }
+}
+
+/* ── Vidro ──────────────────────────────────────────────────── */
+.glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 220, 0.08),
+    0 30px 60px -30px rgba(0, 0, 0, 0.6);
+}
+
+/* ── Logo ── */
+.logo {
+  display: block;
+  height: auto;
+  max-width: 100%;
+  user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
